@@ -65,6 +65,27 @@ td:first-child{font-weight:700}
 .cols ul{margin:0;padding-left:1.1em}
 .cols li{margin-bottom:8px}
 .foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.foot .wrap{display:grid;gap:10px}
+.credits{margin:0;font-size:13px}
+.credits a{color:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:0 0 18px}
+.shots figure{margin:0;position:relative}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:var(--panel)}
+.shots.one img{aspect-ratio:2/1}
+.shots figcaption{position:absolute;left:8px;bottom:8px;background:var(--yel);color:var(--yelink);font-size:13px;font-weight:700;padding:3px 9px;border-radius:5px}
+.swapintro{margin:0 0 22px;max-width:70ch}
+.swaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.swap{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.swap img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--panel)}
+.swap .body{display:grid;gap:8px;padding:16px 18px 18px}
+.swap h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;margin:0}
+.swap h3 a{color:var(--ink);text-decoration-color:var(--line)}
+.swap .for{display:inline-block;justify-self:start;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--teal);color:#fff}
+.swap p{margin:0}
+.swap .meta{font-size:14px;color:var(--soft)}
+.swap .catch{font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.swap .catch b{color:var(--pink)}
+.days a.alt{border-color:var(--teal);color:var(--teal)}
 @media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:12px}.stop{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;font-size:13px;color:var(--soft)}}
 </style>
@@ -102,7 +123,15 @@ td:first-child{font-weight:700}
     </div>
   </section>
 
-  <section class="band tix" id="tickets">
+  <section class="band tix" id="swaps">
+    <div class="wrap">
+      <h2>Swap options</h2>
+      <p class="swapintro">We think the plan has the right stops, but any of these could take a day's place. Each card says which day it would replace and what it costs in driving.</p>
+      <div class="swaps" id="swaplist"></div>
+    </div>
+  </section>
+
+  <section class="band" id="tickets" style="border-top:1px solid var(--line)">
     <div class="wrap">
       <h2>Do we need tickets ahead?</h2>
       <p style="margin:0 0 18px;max-width:70ch">Almost nothing needs booking. Everything can be bought at the gate, and many places only take cash, so carry pesos.</p>
@@ -153,7 +182,10 @@ td:first-child{font-weight:700}
 </main>
 
 <footer class="band foot">
-  <div class="wrap">Plan as of November 26, 2026. Hours, fees and the free events change, so check the day before. Place names link to Google Maps.</div>
+  <div class="wrap">
+    <p style="margin:0">Plan as of November 26, 2026. Hours, fees and the free events change, so check the day before. Place names link to Google Maps.</p>
+    <p class="credits" id="credits"></p>
+  </div>
 </footer>
 
 <script>
@@ -164,29 +196,29 @@ const days = [
     {time:'7:00 pm', what:'Land, pick up the car, check in', q:'Mérida International Airport', note:'About 25 minutes to the Centro.'},
     {time:'9:00 pm', what:'Vaquería folk dance', q:'Palacio Municipal Mérida', note:'Free weekly Yucatecan dance in the Centro, if there is energy left.', tag:['free','Free']}
   ]},
-  {id:'tue', d:'Tue 15', t:'Mérida on foot', kind:'Easy', stops:[
+  {id:'tue', d:'Tue 15', t:'Mérida on foot', kind:'Easy', img:[['merida','Mérida cathedral from the Plaza Grande','The cathedral on the Plaza Grande']], stops:[
     {time:'9:30 am', what:'Free walking tour of the Centro', q:'Centro Cultural Olimpo Mérida', note:'Bilingual. Meets at the tourist office on the ground floor of the Olimpo, Monday to Saturday.', tag:['free','Free']},
     {time:'Late morning', what:'Palacio de Gobierno murals', q:'Palacio de Gobierno Mérida', note:'Fernando Castro Pacheco’s huge paintings of Yucatán’s history, on the Plaza Grande.', tag:['free','Free']},
     {time:'Lunch', what:'Mercado Lucas de Gálvez', q:'Mercado Lucas de Gálvez Mérida', note:'The big central market: cochinita pibil, panuchos, fresh juice.'},
     {time:'Evening', what:'Stroll the Paseo de Montejo', q:'Paseo de Montejo Mérida', note:'The grand boulevard of henequen-era mansions. Marquesitas from a cart for dessert.'}
   ]},
-  {id:'wed', d:'Wed 16', t:'Chichén Itzá', kind:'Big day', stops:[
+  {id:'wed', d:'Wed 16', t:'Chichén Itzá', kind:'Big day', img:[['chichen','El Castillo pyramid at Chichén Itzá under a blue sky','El Castillo'],['izamal','A yellow-painted street in Izamal leading to the convent arches','Izamal']], stops:[
     {time:'6:15 am', what:'Leave Mérida', q:'Chichén Itzá', note:'About 1 hour 45 minutes. The toll highway is faster.'},
     {time:'8:00 am', what:'Chichén Itzá at opening', q:'Chichén Itzá', note:'Ahead of the heat and the tour buses from Cancún. Allow 2 to 3 hours.', tag:['','Pay at the gate']},
     {time:'Late morning', what:'Swim in a cenote', q:'Cenote Yokdzonot', note:'Ik Kil is beside the site and busy; Yokdzonot is a village-run cenote, quieter.', tag:['cash','Cash']},
     {time:'Afternoon', what:'Lunch in Izamal, the yellow town', q:'Izamal Yucatán', note:'On the way home. The convent and its huge atrium glow in late light.'}
   ]},
-  {id:'thu', d:'Thu 17', t:'Cenotes', kind:'Half day', stops:[
+  {id:'thu', d:'Thu 17', t:'Cenotes', kind:'Half day', img:[['homun','Green water in an open cenote at Santa Bárbara, Homún, under limestone cliffs','Santa Bárbara, Homún']], stops:[
     {time:'Morning', what:'Slow start', note:'Coffee, pool, nothing scheduled.'},
     {time:'10:30 am', what:'Cenotes at Homún', q:'Cenotes Santa Bárbara Homún', note:'About an hour away. Santa Bárbara has three cenotes linked by bike or cart, life jackets included. Open about 9 to 5.', tag:['cash','Cash']},
     {time:'9:00 pm', what:'Serenata Yucateca', q:'Parque Santa Lucía Mérida', note:'Trova music, poetry and dance every Thursday since 1965.', tag:['free','Free']}
   ]},
-  {id:'fri', d:'Fri 18', t:'Uxmal', kind:'Big day', stops:[
+  {id:'fri', d:'Fri 18', t:'Uxmal', kind:'Big day', img:[['uxmal','The Pyramid of the Magician rising behind trees and a colonnaded building at Uxmal','Pyramid of the Magician']], stops:[
     {time:'6:45 am', what:'Leave Mérida', q:'Uxmal', note:'About 1 hour 15 minutes south.'},
     {time:'8:00 am', what:'Uxmal', q:'Uxmal Archaeological Zone', note:'Quieter than Chichén, and many think more beautiful. The Pyramid of the Magician has rounded sides.', tag:['','Pay at the gate']},
     {time:'Late morning', what:'Kabah, on the Ruta Puuc', q:'Kabah Archaeological Zone', note:'20 minutes further, small and lovely. Only if we both want more.', tag:['','Pay at the gate']}
   ]},
-  {id:'sat', d:'Sat 19', t:'Flamingos', kind:'Optional', stops:[
+  {id:'sat', d:'Sat 19', t:'Flamingos', kind:'Optional', img:[['celestun','Flamingos flying low over the Celestún estuary','Celestún flamingos']], stops:[
     {time:'7:30 am', what:'Drive to Celestún', q:'Parador Turístico Celestún', note:'About 1 hour 30 minutes west.'},
     {time:'9:30 am', what:'Boat through the mangroves', q:'Parador Turístico Celestún', note:'Flamingo season runs roughly December to March. Boats leave from the tourist dock.', tag:['cash','Cash only']},
     {time:'Afternoon', what:'Seafood lunch on the beach', q:'Celestún beach restaurants', note:'Fried fish and ceviche with your feet in the sand.'},
@@ -204,11 +236,50 @@ const tix = [
   ['Gran Museo','<span class="no">No</span>','At the gate','Closed Tuesdays.'],
   ['Walking tour, vaquería, serenata','<span class="no">No</span>','Free','Just show up a few minutes early.']
 ];
+const swaps = [
+  {img:'ekbalam', alt:'The thatch-roofed Acropolis at Ek Balam with its wide stone stairway', name:'Ek Balam and Cenote X’Canché', q:'Ek Balam Archaeological Zone', for:'Instead of Friday’s Uxmal',
+   meta:'About 2½ hours each way · open 8 to 5, last entry 4',
+   why:'A jungle city you can still climb. The Acropolis has some of the best-preserved stucco in the Maya world, including a huge open-mouthed doorway and winged figures. Cenote X’Canché is a 1.5 km walk, bike or pedicab ride from the gate. Lunch in Valladolid on the way back.',
+   catch:'Twice Uxmal’s drive. Climbing rules can change, so check at the gate.'},
+  {img:'coloradas', alt:'A pink salt lagoon at Las Coloradas reflecting white clouds', name:'Río Lagartos and Las Coloradas', q:'Río Lagartos Yucatán', for:'Instead of Saturday’s Celestún',
+   meta:'About 2½ to 3 hours each way · boat about 2 hours',
+   why:'The other flamingo coast, where the birds nest and the flocks can be huge. The boat trip winds through mangroves to a white-mud “Maya bath”, then on to the bubblegum-pink salt lagoons at Las Coloradas.',
+   catch:'A very long day: leave by 6 am to drive home in daylight. The pink lagoons are for looking only; swimming is not allowed.'},
+  {img:'mayapan', alt:'The stepped Castillo pyramid at Mayapán on a green lawn', name:'Mayapán', q:'Mayapán Archaeological Zone', for:'Add to Thursday, before Homún',
+   meta:'About 1 hour from Mérida, close to Homún · open 8 to 5',
+   why:'The last great Maya capital, with a smaller cousin of Chichén’s El Castillo, painted murals and often almost nobody else there. It fits neatly on the way to the cenotes.',
+   catch:'Makes Thursday a full day instead of a half day.'},
+  {img:'sotuta', alt:'Rows of spiky henequen agave plants at Hacienda Sotuta de Peón', name:'Hacienda Sotuta de Peón', q:'Hacienda Sotuta de Peón', for:'Instead of Thursday’s Homún cenotes',
+   meta:'About 45 minutes from Mérida · guided tour about 3 hours',
+   why:'A working henequen hacienda, the “green gold” that paid for the Paseo de Montejo mansions. Ride a mule-drawn cart through the agave fields, watch century-old machines turn fiber into rope, then swim in the hacienda’s cenote.',
+   catch:'Guided tour only, at set times. Book ahead.'},
+  {img:'dzibilchaltun', alt:'A stone platform with a tall stela at Dzibilchaltún, surrounded by forest', name:'Dzibilchaltún', q:'Dzibilchaltún', for:'Instead of Saturday’s museum',
+   meta:'About 30 minutes north · site open 8 to 4, museum Tue to Sun',
+   why:'The closest ruins to Mérida: the Temple of the Seven Dolls, a long white sacbé road, a cenote inside the site and a good museum of the Maya people. The beach at Progreso is 20 minutes further for a late seafood lunch.',
+   catch:'Swimming in the cenote has been restricted at times; ask at the entrance.'}
+];
+const credits = [
+  ['merida','Mérida, Yucatán Oct 2006 Cathedral.jpg','David Holt','CC BY-SA 2.0'],
+  ['chichen','003 El Castillo o templo de Kukulkan. Chichén Itzá, México. MPLC.jpg','Manuel de Corselas','CC BY-SA 3.0'],
+  ['izamal','Yellow Izamal.jpg','CAHA0909','CC BY-SA 4.0'],
+  ['homun','Cenote Santa Barbara, Homun, Yucatan, Mexico 2021.jpg','Sharon Hahn Darlin','CC BY 2.0'],
+  ['uxmal','Uxmal Pyramid of the Magician (9785289232).jpg','Gary Todd','CC0'],
+  ['celestun','Flamingos, Celestún 2026 03.jpg','TSolange','CC BY-SA 4.0'],
+  ['ekbalam','The Acropolis - Ek Balam Yucatan 2020.jpg','Bernard Dupont','CC BY-SA 2.0'],
+  ['coloradas','Las Coloradas 435436.jpg','Walter Rodriguez','CC BY 2.0'],
+  ['mayapan','Mayapan Great Temple (El Castillo) (9790778924).jpg','Gary Todd','CC0'],
+  ['sotuta','Hacienda Sotuta de Peón - Campos de henequén.jpg','Gildardo Sánchez','CC BY 2.0'],
+  ['dzibilchaltun','Dzibilchaltún Maya Ruins - Strcture 12, 2018 01.jpg','Larry Syverson','CC BY-SA 2.0']
+];
+const label = {merida:'Mérida',chichen:'Chichén Itzá',izamal:'Izamal',homun:'Homún',uxmal:'Uxmal',celestun:'Celestún',ekbalam:'Ek Balam',coloradas:'Las Coloradas',mayapan:'Mayapán',sotuta:'Sotuta de Peón',dzibilchaltun:'Dzibilchaltún'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('daynav').innerHTML = days.map(x => `<a href="#${x.id}">${esc(x.d)}</a>`).join('');
-document.getElementById('days').innerHTML = days.map(x => `
+const pic = (f, alt, eager) => `<img src="images/${f}.jpg" alt="${esc(alt)}" width="1200" height="800"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+document.getElementById('daynav').innerHTML = days.map(x => `<a href="#${x.id}">${esc(x.d)}</a>`).join('') + '<a class="alt" href="#swaps">Swap options</a>';
+document.getElementById('days').innerHTML = days.map((x, di) => `
   <article class="day" id="${x.id}">
     <div class="dname">${esc(x.t)}<small>${esc(x.d.replace('Mon','Monday').replace('Tue','Tuesday').replace('Wed','Wednesday').replace('Thu','Thursday').replace('Fri','Friday').replace('Sat','Saturday').replace('Sun','Sunday'))} Dec</small><span class="kind ${x.kind==='Big day'?'big':''}">${esc(x.kind)}</span></div>
+    <div>
+    ${x.img ? `<div class="shots ${x.img.length === 1 ? 'one' : ''}">${x.img.map(([f, alt, cap]) => `<figure>${pic(f, alt, di < 2)}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>` : ''}
     <ol class="stops">${x.stops.map(s => `
       <li class="stop"><div class="time">${esc(s.time)}</div><div>
         <div class="what">${s.q ? `<a href="${map(s.q)}" target="_blank" rel="noopener">${esc(s.what)}</a>` : esc(s.what)}</div>
@@ -216,7 +287,21 @@ document.getElementById('days').innerHTML = days.map(x => `
         ${s.tag ? `<span class="tag ${s.tag[0]}">${esc(s.tag[1])}</span>` : ''}
       </div></li>`).join('')}
     </ol>
+    </div>
   </article>`).join('');
+document.getElementById('swaplist').innerHTML = swaps.map(s => `
+  <article class="swap">
+    ${pic(s.img, s.alt)}
+    <div class="body">
+      <span class="for">${esc(s.for)}</span>
+      <h3><a href="${map(s.q)}" target="_blank" rel="noopener">${esc(s.name)}</a></h3>
+      <p class="meta">${esc(s.meta)}</p>
+      <p>${esc(s.why)}</p>
+      <p class="catch"><b>Trade-off:</b> ${esc(s.catch)}</p>
+    </div>
+  </article>`).join('');
+document.getElementById('credits').innerHTML = 'Photos from Wikimedia Commons: ' + credits.map(([k, file, who, lic]) =>
+  `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(label[k])}</a> by ${esc(who)} (${esc(lic)})`).join(' · ') + '.';
 document.getElementById('tixrows').innerHTML = tix.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
 
 const svg = document.getElementById('scene');
