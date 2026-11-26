@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mérida Trip Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel plan, warm and clear, made to share with a brother
+   IDEA a hand-painted Yucatecan trip card: Izamal yellow walls, cenote water, limestone
+   PICTURE a horizon of the week's stops: cathedral, Chichén pyramid, cenote, Uxmal, flamingo
+   COLOUR white ground, Izamal yellow band, cenote teal support, flamingo pink accent
+   TYPE Alfa Slab One (painted-sign slab) + Work Sans
+   LAYOUT yellow title band, full-width scene, then day list with hanging days; tickets table; before-you-go */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1f22);--ink:light-dark(#1b1a17,#f1eee6);--soft:light-dark(#5c5a52,#b9c4c2);--yel:light-dark(#f4b400,#d99f00);--yelink:#1b1a17;--teal:light-dark(#0a7480,#5cc6cf);--pink:light-dark(#d81b60,#ff7aa8);--line:light-dark(#e6e2d8,#24393c);--panel:light-dark(#fff8e1,#132b2f);--sky1:light-dark(#9fdde3,#0f3940);--sky2:light-dark(#eaf8f9,#163238);--stone:light-dark(#efe4c9,#b9ab8a);--stone2:light-dark(#d6c59b,#8f8163);--earth:light-dark(#c98d4b,#6d4a26);--leaf:light-dark(#2f8a4c,#2d6b42);--water:light-dark(#18a3ad,#1b7f88);--sun:light-dark(#ffd23f,#f3e7b0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:3px}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(26px,3.6vw,34px);margin-bottom:18px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--yel);color:var(--yelink);padding-bottom:20px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.lede{font-size:17px;margin:12px 0 0;max-width:56ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0}
+.facts div{border-top:2px solid var(--yelink);padding-top:6px}
+.facts dt{font-size:13px;font-weight:600}
+.facts dd{margin:0;font-weight:700;font-size:16px}
+.scene{display:block;width:100%;height:clamp(170px,24vw,280px);background:var(--sky2)}
+.days{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.days .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+.days a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+.days a:hover,.days a:focus-visible{background:var(--yel);color:var(--yelink);border-color:var(--yel);outline:none}
+.day{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.dname{font-family:"Alfa Slab One",Georgia,serif;font-size:26px;line-height:1.05}
+.dname small{display:block;font-family:"Work Sans",sans-serif;font-size:14px;font-weight:600;color:var(--soft);margin-top:6px}
+.kind{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--panel)}
+.kind.big{background:var(--teal);color:#fff}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stop{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px}
+.time{font-weight:700;white-space:nowrap;color:var(--teal);font-variant-numeric:tabular-nums}
+.what{font-weight:700;font-size:17px}
+.note{color:var(--soft);margin:2px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;margin-top:6px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.tag.free{border-color:var(--leaf);color:var(--leaf)}
+.tag.cash{border-color:var(--pink);color:var(--pink)}
+.change{background:var(--panel);border-left:4px solid var(--pink);padding:10px 14px;border-radius:6px;margin:0 0 22px;max-width:70ch}
+.tix{background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:700;padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+.yes{color:var(--pink);font-weight:700}
+.no{color:var(--leaf);font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols h3{font-size:18px;margin:0 0 8px}
+.cols ul{margin:0;padding-left:1.1em}
+.cols li{margin-bottom:8px}
+.foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:12px}.stop{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;font-size:13px;color:var(--soft)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top band">
+  <div class="wrap">
+    <div>
+      <h1>Mérida &amp; around, December 14–20</h1>
+      <p class="lede">A slow week in Yucatán: three big outings to ruins, cenotes and flamingos, with easy days in between for the pool, long lunches and the free music in the plazas.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Base</dt><dd>Casa Serena, Centro</dd></div>
+      <div><dt>Arrive</dt><dd>Mon, about 7:00 pm</dd></div>
+      <div><dt>Getting around</dt><dd>Rental car from the airport</dd></div>
+      <div><dt>Pace</dt><dd>Out early, back by mid-afternoon</dd></div>
+    </dl>
+  </div>
+</header>
+
+<svg class="scene" id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The week's stops on one horizon: Mérida cathedral, Chichén Itzá, a cenote, Uxmal and a flamingo"></svg>
+
+<nav class="days" aria-label="Days">
+  <div class="wrap" id="daynav"></div>
+</nav>
+
+<main>
+  <section class="band" id="plan">
+    <div class="wrap">
+      <h2>Day by day</h2>
+      <p class="change">Changed from the first draft: the Gran Museo del Mundo Maya is closed on Tuesdays, so Tuesday is now a Centro walking day and the museum is Saturday's stay-in-town option. Sunday is travel only.</p>
+      <div id="days"></div>
+    </div>
+  </section>
+
+  <section class="band tix" id="tickets">
+    <div class="wrap">
+      <h2>Do we need tickets ahead?</h2>
+      <p style="margin:0 0 18px;max-width:70ch">Almost nothing needs booking. Everything can be bought at the gate, and many places only take cash, so carry pesos.</p>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Stop</th><th>Book ahead?</th><th>How you pay</th><th>Good to know</th></tr></thead>
+          <tbody id="tixrows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="before">
+    <div class="wrap">
+      <h2>Before we go</h2>
+      <div class="cols">
+        <div>
+          <h3>Health</h3>
+          <ul>
+            <li><strong>Hepatitis A and typhoid:</strong> CDC recommends both for Mexico. A pharmacy or doctor can do both in one visit, ideally two weeks or more before leaving.</li>
+            <li>Make sure tetanus and MMR are current.</li>
+            <li><strong>Mosquitoes:</strong> December is dry season, so there are far fewer, but dengue is around. Use DEET or picaridin, especially at dawn and dusk.</li>
+            <li>Drink bottled or filtered water. Busy street stands are fine.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pack</h3>
+          <ul>
+            <li>Swimsuit, quick-dry towel and water shoes for the cenotes</li>
+            <li>Hat and reef-safe sunscreen; rinse it and repellent off before swimming, then reapply</li>
+            <li>Pesos in small bills for cenotes, boats, parking and tips</li>
+            <li>Light layers: December nights are pleasant, days warm</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Driving</h3>
+          <ul>
+            <li>Download offline Google Maps for Yucatán, and any e-tickets, before day trips. Signal is weak at the ruins.</li>
+            <li>Watch for <em>topes</em> (speed bumps) in every village.</li>
+            <li>Stick to daylight on rural roads.</li>
+            <li>Gas stations are full service: say the amount and check the pump starts at zero.</li>
+            <li>In the Centro, park in a lot marked "E" (estacionamiento). Ask Andrés about parking at the house.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">Plan as of November 26, 2026. Hours, fees and the free events change, so check the day before. Place names link to Google Maps.</div>
+</footer>
+
+<script>
+{
+const map = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const days = [
+  {id:'mon', d:'Mon 14', t:'Arrival', kind:'Easy', stops:[
+    {time:'7:00 pm', what:'Land, pick up the car, check in', q:'Mérida International Airport', note:'About 25 minutes to the Centro.'},
+    {time:'9:00 pm', what:'Vaquería folk dance', q:'Palacio Municipal Mérida', note:'Free weekly Yucatecan dance in the Centro, if there is energy left.', tag:['free','Free']}
+  ]},
+  {id:'tue', d:'Tue 15', t:'Mérida on foot', kind:'Easy', stops:[
+    {time:'9:30 am', what:'Free walking tour of the Centro', q:'Centro Cultural Olimpo Mérida', note:'Bilingual. Meets at the tourist office on the ground floor of the Olimpo, Monday to Saturday.', tag:['free','Free']},
+    {time:'Late morning', what:'Palacio de Gobierno murals', q:'Palacio de Gobierno Mérida', note:'Fernando Castro Pacheco’s huge paintings of Yucatán’s history, on the Plaza Grande.', tag:['free','Free']},
+    {time:'Lunch', what:'Mercado Lucas de Gálvez', q:'Mercado Lucas de Gálvez Mérida', note:'The big central market: cochinita pibil, panuchos, fresh juice.'},
+    {time:'Evening', what:'Stroll the Paseo de Montejo', q:'Paseo de Montejo Mérida', note:'The grand boulevard of henequen-era mansions. Marquesitas from a cart for dessert.'}
+  ]},
+  {id:'wed', d:'Wed 16', t:'Chichén Itzá', kind:'Big day', stops:[
+    {time:'6:15 am', what:'Leave Mérida', q:'Chichén Itzá', note:'About 1 hour 45 minutes. The toll highway is faster.'},
+    {time:'8:00 am', what:'Chichén Itzá at opening', q:'Chichén Itzá', note:'Ahead of the heat and the tour buses from Cancún. Allow 2 to 3 hours.', tag:['','Pay at the gate']},
+    {time:'Late morning', what:'Swim in a cenote', q:'Cenote Yokdzonot', note:'Ik Kil is beside the site and busy; Yokdzonot is a village-run cenote, quieter.', tag:['cash','Cash']},
+    {time:'Afternoon', what:'Lunch in Izamal, the yellow town', q:'Izamal Yucatán', note:'On the way home. The convent and its huge atrium glow in late light.'}
+  ]},
+  {id:'thu', d:'Thu 17', t:'Cenotes', kind:'Half day', stops:[
+    {time:'Morning', what:'Slow start', note:'Coffee, pool, nothing scheduled.'},
+    {time:'10:30 am', what:'Cenotes at Homún', q:'Cenotes Santa Bárbara Homún', note:'About an hour away. Santa Bárbara has three cenotes linked by bike or cart, life jackets included. Open about 9 to 5.', tag:['cash','Cash']},
+    {time:'9:00 pm', what:'Serenata Yucateca', q:'Parque Santa Lucía Mérida', note:'Trova music, poetry and dance every Thursday since 1965.', tag:['free','Free']}
+  ]},
+  {id:'fri', d:'Fri 18', t:'Uxmal', kind:'Big day', stops:[
+    {time:'6:45 am', what:'Leave Mérida', q:'Uxmal', note:'About 1 hour 15 minutes south.'},
+    {time:'8:00 am', what:'Uxmal', q:'Uxmal Archaeological Zone', note:'Quieter than Chichén, and many think more beautiful. The Pyramid of the Magician has rounded sides.', tag:['','Pay at the gate']},
+    {time:'Late morning', what:'Kabah, on the Ruta Puuc', q:'Kabah Archaeological Zone', note:'20 minutes further, small and lovely. Only if we both want more.', tag:['','Pay at the gate']}
+  ]},
+  {id:'sat', d:'Sat 19', t:'Flamingos', kind:'Optional', stops:[
+    {time:'7:30 am', what:'Drive to Celestún', q:'Parador Turístico Celestún', note:'About 1 hour 30 minutes west.'},
+    {time:'9:30 am', what:'Boat through the mangroves', q:'Parador Turístico Celestún', note:'Flamingo season runs roughly December to March. Boats leave from the tourist dock.', tag:['cash','Cash only']},
+    {time:'Afternoon', what:'Seafood lunch on the beach', q:'Celestún beach restaurants', note:'Fried fish and ceviche with your feet in the sand.'},
+    {time:'Or instead', what:'Stay in town: Gran Museo del Mundo Maya', q:'Gran Museo del Mundo Maya', note:'If we skip Celestún. Open Wednesday to Monday, about 9 to 5, so Saturday is the last chance. Then pool and an early night.', tag:['','Pay at the gate']}
+  ]},
+  {id:'sun', d:'Sun 20', t:'Going home', kind:'Travel', stops:[
+    {time:'Early', what:'Return the car, fly home', q:'Mérida International Airport', note:'Early flight, so no plans. Pack Saturday night and leave margin for the car return.'}
+  ]}
+];
+const tix = [
+  ['Chichén Itzá','<span class="no">Not required</span>','At the gate: two separate fees, state and federal','Lines can be long in high season, so arrive at 8. Online resellers let you skip the line for a markup. Download any e-ticket in advance; there is no signal at the site.'],
+  ['Uxmal and Kabah','<span class="no">No</span>','At the gate','Uxmal also has two fee windows. Keep both tickets.'],
+  ['Homún cenotes','<span class="no">No</span>','Cash at each entrance','Each cenote charges separately. Life jackets are included and usually required.'],
+  ['Celestún boats','<span class="no">No</span>','Cash only at the tourist dock','Driving ourselves, we just show up. Boats are priced per boat, so sharing with other visitors lowers the cost.'],
+  ['Gran Museo','<span class="no">No</span>','At the gate','Closed Tuesdays.'],
+  ['Walking tour, vaquería, serenata','<span class="no">No</span>','Free','Just show up a few minutes early.']
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('daynav').innerHTML = days.map(x => `<a href="#${x.id}">${esc(x.d)}</a>`).join('');
+document.getElementById('days').innerHTML = days.map(x => `
+  <article class="day" id="${x.id}">
+    <div class="dname">${esc(x.t)}<small>${esc(x.d.replace('Mon','Monday').replace('Tue','Tuesday').replace('Wed','Wednesday').replace('Thu','Thursday').replace('Fri','Friday').replace('Sat','Saturday').replace('Sun','Sunday'))} Dec</small><span class="kind ${x.kind==='Big day'?'big':''}">${esc(x.kind)}</span></div>
+    <ol class="stops">${x.stops.map(s => `
+      <li class="stop"><div class="time">${esc(s.time)}</div><div>
+        <div class="what">${s.q ? `<a href="${map(s.q)}" target="_blank" rel="noopener">${esc(s.what)}</a>` : esc(s.what)}</div>
+        ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
+        ${s.tag ? `<span class="tag ${s.tag[0]}">${esc(s.tag[1])}</span>` : ''}
+      </div></li>`).join('')}
+    </ol>
+  </article>`).join('');
+document.getElementById('tixrows').innerHTML = tix.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+const svg = document.getElementById('scene');
+let tiers = '';
+for (let i = 0; i < 8; i++) {
+  const w = 300 - i * 26, h = 17, x = 470 - w / 2, y = 268 - (i + 1) * h;
+  tiers += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--stone)"/><rect x="${x + w * 0.62}" y="${y}" width="${w * 0.38}" height="${h}" fill="var(--stone2)"/><rect x="${x}" y="${y}" width="${w}" height="2" fill="#fff" opacity=".5"/>`;
+}
+let seed = 7, bushes = '';
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+for (let i = 0; i < 16; i++) {
+  const cx = 20 + i * 76 + rnd() * 30, r = 14 + rnd() * 16;
+  bushes += `<circle cx="${cx}" cy="${272 - r * 0.3}" r="${r}" fill="var(--leaf)" opacity="${0.75 + rnd() * 0.25}"/>`;
+}
+svg.innerHTML = `
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
+<rect width="1200" height="300" fill="url(#sky)"/>
+<circle cx="1060" cy="70" r="40" fill="var(--sun)"/>
+<g>
+  <rect x="70" y="160" width="190" height="110" fill="var(--stone)"/>
+  <rect x="190" y="160" width="70" height="110" fill="var(--stone2)"/>
+  <rect x="70" y="96" width="42" height="174" fill="var(--stone)"/><rect x="96" y="96" width="16" height="174" fill="var(--stone2)"/>
+  <rect x="218" y="96" width="42" height="174" fill="var(--stone)"/><rect x="244" y="96" width="16" height="174" fill="var(--stone2)"/>
+  <path d="M68 96 L91 74 L114 96 Z M216 96 L239 74 L262 96 Z" fill="var(--earth)"/>
+  <path d="M146 270 V222 a19 19 0 0 1 38 0 V270 Z" fill="var(--teal)"/>
+  <circle cx="165" cy="190" r="11" fill="none" stroke="var(--earth)" stroke-width="4"/>
+</g>
+<g>${tiers}
+  <path d="M455 268 L462 132 L478 132 L485 268 Z" fill="#fff" opacity=".55"/>
+  <rect x="436" y="106" width="68" height="28" fill="var(--stone)"/><rect x="478" y="106" width="26" height="28" fill="var(--stone2)"/>
+  <rect x="460" y="116" width="18" height="18" fill="var(--earth)"/>
+</g>
+<g>
+  <path d="M620 270 Q700 170 780 270 Z" fill="var(--earth)"/>
+  <path d="M638 270 Q700 196 762 270 Z" fill="var(--teal)" opacity=".35"/>
+  <ellipse cx="700" cy="262" rx="56" ry="10" fill="var(--water)"/>
+  <path d="M684 200 v40 M700 194 v50 M716 200 v38" stroke="var(--leaf)" stroke-width="3" opacity=".8"/>
+</g>
+<g>
+  <path d="M830 270 C838 170 858 128 900 124 C942 128 962 170 970 270 Z" fill="var(--stone)"/>
+  <path d="M900 124 C942 128 962 170 970 270 L912 270 C914 190 910 150 900 124 Z" fill="var(--stone2)"/>
+  <rect x="876" y="104" width="48" height="22" fill="var(--stone)"/><rect x="904" y="104" width="20" height="22" fill="var(--stone2)"/>
+  <path d="M893 270 L897 132 L903 132 L907 270 Z" fill="#fff" opacity=".5"/>
+</g>
+${bushes}
+<rect y="268" width="1200" height="32" fill="var(--earth)"/>
+<rect x="1000" y="262" width="200" height="38" fill="var(--water)"/>
+<g>
+  <path d="M1086 262 L1092 214 M1100 262 L1098 214" stroke="var(--pink)" stroke-width="3"/>
+  <ellipse cx="1096" cy="206" rx="26" ry="15" fill="var(--pink)"/>
+  <path d="M1112 200 C1128 186 1110 168 1118 150" fill="none" stroke="var(--pink)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="1121" cy="147" r="7" fill="var(--pink)"/>
+  <path d="M1126 146 L1138 152 L1128 154 Z" fill="var(--ink)"/>
+</g>`;
+}
+</script>
+</body>
+</html>
