@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mérida Trip Plan</title>
+<meta name="claude:search" content="A week-long travel itinerary for Mérida and the Yucatán, laid out day by day with photos of each stop. It lists timings, notes, swap options, which tickets to buy ahead and what to pack, under a yellow title band and an illustrated horizon. A trip planner or travel itinerary page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -216,14 +217,14 @@ const days = [
     {time:'Afternoon', what:'Lunch in Izamal, the yellow town', q:'Izamal Yucatán', note:'On the way home. The convent and its huge atrium glow in late light.'},
     {time:'9:00 pm', what:'Serenata Yucateca', q:'Parque Santa Lucía Mérida', note:'Trova music, poetry and dance every Thursday since 1965. Only if we have energy.', tag:['free','Free']}
   ]},
-  {id:'fri', d:'Fri 18', t:'Uxmal & the bees', kind:'Big day', img:[['uxmal','The Pyramid of the Magician rising behind trees and a colonnaded building at Uxmal','Pyramid of the Magician']], stops:[
+  {id:'fri', d:'Fri 18', t:'Uxmal & the bees', kind:'Big day', img:[['uxmal','The Pyramid of the Magician rising behind trees and a colonnaded building at Uxmal','Pyramid of the Magician'],['mani','The ochre Franciscan convent at Maní glowing in evening light beyond a wide lawn','Maní’s convent'],['poktapok','Painted Pok Ta Pok players kneeling around a fire on a stone plaza at night','Pok Ta Pok']], stops:[
     {time:'6:45 am', what:'Leave Mérida', q:'Uxmal', note:'About 1 hour 15 minutes south. The shortest of the three big drives.'},
     {time:'8:00 am', what:'Uxmal', q:'Uxmal Archaeological Zone', note:'Quieter than Chichén, and many think more beautiful. The Pyramid of the Magician has rounded sides.', tag:['','Pay at the gate']},
     {time:'Late morning', what:'Maya stingless bees in Maní', q:'Meliponario U Naajil Yuum Kiin Maní Yucatán', note:'About 45 minutes from Uxmal. Padre Luis Quintal keeps Melipona bees in traditional log hives and his tour is free; Doña Eliza’s Meliponario Lool-hà is the other well-known one. Melipona bees are stingless and calm, but ask whether any regular honeybee hives are nearby.', tag:['free','Free tour']},
     {time:'Lunch', what:'Poc chuc in Maní', q:'Maní Yucatán restaurants', note:'Maní is known for it. Then about 1 hour 15 minutes back to Mérida.'},
     {time:'8:00 pm', what:'Pok Ta Pok, the Maya ball game', q:'Plaza Grande Mérida', note:'A re-enactment of the ancient ball game in front of the cathedral, every Friday night.', tag:['free','Free']}
   ]},
-  {id:'sat', d:'Sat 19', t:'Ruins & the coast', kind:'Easy', img:[['dzibilchaltun','A stone platform with a tall stela at Dzibilchaltún, surrounded by forest','Dzibilchaltún']], stops:[
+  {id:'sat', d:'Sat 19', t:'Ruins & the coast', kind:'Easy', img:[['dzibilchaltun','A stone platform with a tall stela at Dzibilchaltún, surrounded by forest','Dzibilchaltún'],['progreso','A sandy beach at Progreso with a beached boat and the long pier running out to sea','Progreso’s pier']], stops:[
     {time:'8:00 am', what:'Dzibilchaltún', q:'Dzibilchaltún', note:'About 30 minutes north, on the way to the coast; the site opens at 8. Quiet trails for birding, the Temple of the Seven Dolls and a cenote.', tag:['','Pay at the gate']},
     {time:'Late morning', what:'Progreso and the malecón', q:'Malecón Progreso Yucatán', note:'About 20 minutes further. A breezy beachfront walk. The cargo and cruise pier runs about four miles out to sea because the Gulf is so shallow; it’s closed to walkers, but you see it from shore. Brown Pelicans and Magnificent Frigatebirds hang over the piers.', tag:['free','Free']},
     {time:'Lunch', what:'Seafood on the malecón', q:'Malecón Progreso restaurants', note:'Ceviche and fried fish facing the water. Optional: Uaymitán’s lookout tower east along the coast, for lagoons, flamingos and another try for Yucatan Wren.'},
@@ -277,9 +278,12 @@ const credits = [
   ['coloradas','Las Coloradas 435436.jpg','Walter Rodriguez','CC BY 2.0'],
   ['mayapan','Mayapan Great Temple (El Castillo) (9790778924).jpg','Gary Todd','CC0'],
   ['sotuta','Hacienda Sotuta de Peón - Campos de henequén.jpg','Gildardo Sánchez','CC BY 2.0'],
-  ['dzibilchaltun','Dzibilchaltún Maya Ruins - Strcture 12, 2018 01.jpg','Larry Syverson','CC BY-SA 2.0']
+  ['dzibilchaltun','Dzibilchaltún Maya Ruins - Strcture 12, 2018 01.jpg','Larry Syverson','CC BY-SA 2.0'],
+  ['mani','Convento Maní Yucatán 6.jpg','Luis0uu','CC BY-SA 3.0'],
+  ['poktapok','Mayan ritual for play pok ta pok.jpg','AramBobba','CC BY-SA 4.0'],
+  ['progreso','Progreso pier Yucatan 2009.jpg','Heather McCall','CC BY 2.0']
 ];
-const label = {merida:'Mérida',chichen:'Chichén Itzá',izamal:'Izamal',homun:'Homún',uxmal:'Uxmal',celestun:'Celestún',ekbalam:'Ek Balam',coloradas:'Las Coloradas',mayapan:'Mayapán',sotuta:'Sotuta de Peón',dzibilchaltun:'Dzibilchaltún'};
+const label = {merida:'Mérida',chichen:'Chichén Itzá',izamal:'Izamal',homun:'Homún',uxmal:'Uxmal',celestun:'Celestún',ekbalam:'Ek Balam',coloradas:'Las Coloradas',mayapan:'Mayapán',sotuta:'Sotuta de Peón',dzibilchaltun:'Dzibilchaltún',mani:'Maní',poktapok:'Pok Ta Pok',progreso:'Progreso'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic = (f, alt, eager) => `<img src="images/${f}.jpg" alt="${esc(alt)}" width="1200" height="800"${eager ? '' : ' loading="lazy"'} decoding="async">`;
 document.getElementById('daynav').innerHTML = days.map(x => `<a href="#${x.id}">${esc(x.d)}</a>`).join('') + '<a class="alt" href="#swaps">Swap options</a>';
