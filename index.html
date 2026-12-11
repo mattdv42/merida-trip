@@ -118,7 +118,7 @@ td:first-child{font-weight:700}
   <section class="band" id="plan">
     <div class="wrap">
       <h2>Day by day</h2>
-      <p class="change">Changed from the first draft: the Gran Museo del Mundo Maya is closed on Tuesdays, so Tuesday is now a Centro walking day and the museum is Saturday's stay-in-town option. Sunday is travel only.</p>
+      <p class="change">Updated December 11: Celestún moves to Tuesday so the last full day stays easy and local. New this round: a cooking class on Wednesday, the Maya stingless bees in Maní after Uxmal on Friday, the Pok Ta Pok ball game Friday night, and optional birding at Dzibilchaltún on Saturday. Chichén and Uxmal are now back to back; if that feels like too much, the Homún cenotes in Swap options can replace Friday.</p>
       <div id="days"></div>
     </div>
   </section>
@@ -183,7 +183,7 @@ td:first-child{font-weight:700}
 
 <footer class="band foot">
   <div class="wrap">
-    <p style="margin:0">Plan as of November 26, 2026. Hours, fees and the free events change, so check the day before. Place names link to Google Maps.</p>
+    <p style="margin:0">Plan as of December 11, 2026. Hours, fees and the free events change, so check the day before. Place names link to Google Maps.</p>
     <p class="credits" id="credits"></p>
   </div>
 </footer>
@@ -196,67 +196,73 @@ const days = [
     {time:'7:00 pm', what:'Land, pick up the car, check in', q:'Mérida International Airport', note:'About 25 minutes to the Centro.'},
     {time:'9:00 pm', what:'Vaquería folk dance', q:'Palacio Municipal Mérida', note:'Free weekly Yucatecan dance in the Centro, if there is energy left.', tag:['free','Free']}
   ]},
-  {id:'tue', d:'Tue 15', t:'Mérida on foot', kind:'Easy', img:[['merida','Mérida cathedral from the Plaza Grande','The cathedral on the Plaza Grande']], stops:[
-    {time:'9:30 am', what:'Free walking tour of the Centro', q:'Centro Cultural Olimpo Mérida', note:'Bilingual. Meets at the tourist office on the ground floor of the Olimpo, Monday to Saturday.', tag:['free','Free']},
-    {time:'Late morning', what:'Palacio de Gobierno murals', q:'Palacio de Gobierno Mérida', note:'Fernando Castro Pacheco’s huge paintings of Yucatán’s history, on the Plaza Grande.', tag:['free','Free']},
-    {time:'Lunch', what:'Mercado Lucas de Gálvez', q:'Mercado Lucas de Gálvez Mérida', note:'The big central market: cochinita pibil, panuchos, fresh juice.'},
-    {time:'Evening', what:'Stroll the Paseo de Montejo', q:'Paseo de Montejo Mérida', note:'The grand boulevard of henequen-era mansions. Marquesitas from a cart for dessert.'}
+  {id:'tue', d:'Tue 15', t:'Flamingos', kind:'Big day', img:[['celestun','Flamingos flying low over the Celestún estuary','Celestún flamingos']], stops:[
+    {time:'7:30 am', what:'Drive to Celestún', q:'Parador Turístico Celestún', note:'About 1 hour 30 minutes west. Bring binoculars: the boat ride is the trip’s best birding.'},
+    {time:'9:30 am', what:'Boat through the mangroves', q:'Parador Turístico Celestún', note:'Flamingo season runs roughly December to March, and mornings are best. Boats leave from the tourist dock.', tag:['cash','Cash only']},
+    {time:'Afternoon', what:'Seafood lunch on the beach', q:'Celestún beach restaurants', note:'Fried fish and ceviche with your feet in the sand, then back to Mérida by mid-afternoon.'},
+    {time:'Evening', what:'Pool and an easy dinner', note:'Nothing scheduled.'}
   ]},
-  {id:'wed', d:'Wed 16', t:'Chichén Itzá', kind:'Big day', img:[['chichen','El Castillo pyramid at Chichén Itzá under a blue sky','El Castillo'],['izamal','A yellow-painted street in Izamal leading to the convent arches','Izamal']], stops:[
+  {id:'wed', d:'Wed 16', t:'Mérida & cooking', kind:'Easy', img:[['merida','Mérida cathedral from the Plaza Grande','The cathedral on the Plaza Grande']], stops:[
+    {time:'9:30 am', what:'Free walking tour of the Centro (optional)', q:'Centro Cultural Olimpo Mérida', note:'Bilingual. Meets at the tourist office on the ground floor of the Olimpo, Monday to Saturday. Skip it if the cooking class is in the morning.', tag:['free','Free']},
+    {time:'Midday', what:'Yucatecan cooking class', q:'Traveling Spoon Sofia cooking class Mérida', note:'Hands-on, then you eat what you make, about 4 hours. Options: Sofia’s class in her home, or a market tour plus class. Book ahead; classes are small.', tag:['','Book ahead']},
+    {time:'Evening', what:'Stroll the Paseo de Montejo', q:'Paseo de Montejo Mérida', note:'The grand boulevard of henequen-era mansions. Marquesitas from a cart for dessert.'},
+    {time:'Any day', what:'Idea: a Maya limpia or temazcal', note:'A traditional cleansing ritual or sweat lodge, offered by several local practitioners. Check reviews and book a day ahead if we want one.'}
+  ]},
+  {id:'thu', d:'Thu 17', t:'Chichén Itzá', kind:'Big day', img:[['chichen','El Castillo pyramid at Chichén Itzá under a blue sky','El Castillo'],['izamal','A yellow-painted street in Izamal leading to the convent arches','Izamal']], stops:[
     {time:'6:15 am', what:'Leave Mérida', q:'Chichén Itzá', note:'About 1 hour 45 minutes. The toll highway is faster.'},
     {time:'8:00 am', what:'Chichén Itzá at opening', q:'Chichén Itzá', note:'Ahead of the heat and the tour buses from Cancún. Allow 2 to 3 hours.', tag:['','Pay at the gate']},
     {time:'Late morning', what:'Swim in a cenote', q:'Cenote Yokdzonot', note:'Ik Kil is beside the site and busy; Yokdzonot is a village-run cenote, quieter.', tag:['cash','Cash']},
-    {time:'Afternoon', what:'Lunch in Izamal, the yellow town', q:'Izamal Yucatán', note:'On the way home. The convent and its huge atrium glow in late light.'}
+    {time:'Afternoon', what:'Lunch in Izamal, the yellow town', q:'Izamal Yucatán', note:'On the way home. The convent and its huge atrium glow in late light.'},
+    {time:'9:00 pm', what:'Serenata Yucateca', q:'Parque Santa Lucía Mérida', note:'Trova music, poetry and dance every Thursday since 1965. Only if we have energy.', tag:['free','Free']}
   ]},
-  {id:'thu', d:'Thu 17', t:'Cenotes', kind:'Half day', img:[['homun','Green water in an open cenote at Santa Bárbara, Homún, under limestone cliffs','Santa Bárbara, Homún']], stops:[
-    {time:'Morning', what:'Slow start', note:'Coffee, pool, nothing scheduled.'},
-    {time:'10:30 am', what:'Cenotes at Homún', q:'Cenotes Santa Bárbara Homún', note:'About an hour away. Santa Bárbara has three cenotes linked by bike or cart, life jackets included. Open about 9 to 5.', tag:['cash','Cash']},
-    {time:'9:00 pm', what:'Serenata Yucateca', q:'Parque Santa Lucía Mérida', note:'Trova music, poetry and dance every Thursday since 1965.', tag:['free','Free']}
-  ]},
-  {id:'fri', d:'Fri 18', t:'Uxmal', kind:'Big day', img:[['uxmal','The Pyramid of the Magician rising behind trees and a colonnaded building at Uxmal','Pyramid of the Magician']], stops:[
-    {time:'6:45 am', what:'Leave Mérida', q:'Uxmal', note:'About 1 hour 15 minutes south.'},
+  {id:'fri', d:'Fri 18', t:'Uxmal & the bees', kind:'Big day', img:[['uxmal','The Pyramid of the Magician rising behind trees and a colonnaded building at Uxmal','Pyramid of the Magician']], stops:[
+    {time:'6:45 am', what:'Leave Mérida', q:'Uxmal', note:'About 1 hour 15 minutes south. The shortest of the three big drives.'},
     {time:'8:00 am', what:'Uxmal', q:'Uxmal Archaeological Zone', note:'Quieter than Chichén, and many think more beautiful. The Pyramid of the Magician has rounded sides.', tag:['','Pay at the gate']},
-    {time:'Late morning', what:'Kabah, on the Ruta Puuc', q:'Kabah Archaeological Zone', note:'20 minutes further, small and lovely. Only if we both want more.', tag:['','Pay at the gate']}
+    {time:'Late morning', what:'Maya stingless bees in Maní', q:'Meliponario U Naajil Yuum Kiin Maní Yucatán', note:'About 45 minutes from Uxmal. Padre Luis Quintal keeps Melipona bees in traditional log hives and his tour is free; Doña Eliza’s Meliponario Lool-hà is the other well-known one. Melipona bees are stingless and calm, but ask whether any regular honeybee hives are nearby.', tag:['free','Free tour']},
+    {time:'Lunch', what:'Poc chuc in Maní', q:'Maní Yucatán restaurants', note:'Maní is known for it. Then about 1 hour 15 minutes back to Mérida.'},
+    {time:'8:00 pm', what:'Pok Ta Pok, the Maya ball game', q:'Plaza Grande Mérida', note:'A re-enactment of the ancient ball game in front of the cathedral, every Friday night.', tag:['free','Free']}
   ]},
-  {id:'sat', d:'Sat 19', t:'Flamingos', kind:'Optional', img:[['celestun','Flamingos flying low over the Celestún estuary','Celestún flamingos']], stops:[
-    {time:'7:30 am', what:'Drive to Celestún', q:'Parador Turístico Celestún', note:'About 1 hour 30 minutes west.'},
-    {time:'9:30 am', what:'Boat through the mangroves', q:'Parador Turístico Celestún', note:'Flamingo season runs roughly December to March. Boats leave from the tourist dock.', tag:['cash','Cash only']},
-    {time:'Afternoon', what:'Seafood lunch on the beach', q:'Celestún beach restaurants', note:'Fried fish and ceviche with your feet in the sand.'},
-    {time:'Or instead', what:'Stay in town: Gran Museo del Mundo Maya', q:'Gran Museo del Mundo Maya', note:'If we skip Celestún. Open Wednesday to Monday, about 9 to 5, so Saturday is the last chance. Then pool and an early night.', tag:['','Pay at the gate']}
+  {id:'sat', d:'Sat 19', t:'Easy last day', kind:'Easy', img:[['dzibilchaltun','A stone platform with a tall stela at Dzibilchaltún, surrounded by forest','Dzibilchaltún']], stops:[
+    {time:'8:00 am', what:'Birding at Dzibilchaltún (optional)', q:'Dzibilchaltún', note:'About 30 minutes north; the site opens at 8. Quiet trails, ruins and a cenote. Back in town by late morning.', tag:['','Pay at the gate']},
+    {time:'Midday', what:'Palacio de Gobierno murals and the market', q:'Palacio de Gobierno Mérida', note:'Fernando Castro Pacheco’s paintings of Yucatán’s history, then lunch at Mercado Lucas de Gálvez: cochinita pibil, panuchos, fresh juice.', tag:['free','Murals free']},
+    {time:'Afternoon', what:'Gran Museo del Mundo Maya, or the pool', q:'Gran Museo del Mundo Maya', note:'Open Wednesday to Monday, about 9 to 5. Or skip it and relax.', tag:['','Pay at the gate']},
+    {time:'Evening', what:'Pack and an early night', note:'Early flight tomorrow.'}
   ]},
   {id:'sun', d:'Sun 20', t:'Going home', kind:'Travel', stops:[
     {time:'Early', what:'Return the car, fly home', q:'Mérida International Airport', note:'Early flight, so no plans. Pack Saturday night and leave margin for the car return.'}
   ]}
 ];
 const tix = [
+  ['Cooking class','<span class="yes">Yes</span>','Online when booking','Book this weekend; classes are small and fill up.'],
   ['Chichén Itzá','<span class="no">Not required</span>','At the gate: two separate fees, state and federal','Lines can be long in high season, so arrive at 8. Online resellers let you skip the line for a markup. Download any e-ticket in advance; there is no signal at the site.'],
-  ['Uxmal and Kabah','<span class="no">No</span>','At the gate','Uxmal also has two fee windows. Keep both tickets.'],
-  ['Homún cenotes','<span class="no">No</span>','Cash at each entrance','Each cenote charges separately. Life jackets are included and usually required.'],
+  ['Uxmal','<span class="no">No</span>','At the gate','Uxmal also has two fee windows. Keep both tickets.'],
+  ['Maní bees','<span class="no">No</span>','Padre Luis’s tour is free','Bring pesos for honey. Ask about any honeybee hives nearby before walking in.'],
   ['Celestún boats','<span class="no">No</span>','Cash only at the tourist dock','Driving ourselves, we just show up. Boats are priced per boat, so sharing with other visitors lowers the cost.'],
+  ['Dzibilchaltún','<span class="no">No</span>','At the gate','Opens at 8. Ask at the entrance whether the cenote is open for swimming.'],
   ['Gran Museo','<span class="no">No</span>','At the gate','Closed Tuesdays.'],
-  ['Walking tour, vaquería, serenata','<span class="no">No</span>','Free','Just show up a few minutes early.']
+  ['Walking tour, vaquería, serenata, Pok Ta Pok','<span class="no">No</span>','Free','Just show up a few minutes early.']
 ];
 const swaps = [
   {img:'ekbalam', alt:'The thatch-roofed Acropolis at Ek Balam with its wide stone stairway', name:'Ek Balam and Cenote X’Canché', q:'Ek Balam Archaeological Zone', for:'Instead of Friday’s Uxmal',
    meta:'About 2½ hours each way · open 8 to 5, last entry 4',
    why:'A jungle city you can still climb. The Acropolis has some of the best-preserved stucco in the Maya world, including a huge open-mouthed doorway and winged figures. Cenote X’Canché is a 1.5 km walk, bike or pedicab ride from the gate. Lunch in Valladolid on the way back.',
    catch:'Twice Uxmal’s drive. Climbing rules can change, so check at the gate.'},
-  {img:'coloradas', alt:'A pink salt lagoon at Las Coloradas reflecting white clouds', name:'Río Lagartos and Las Coloradas', q:'Río Lagartos Yucatán', for:'Instead of Saturday’s Celestún',
+  {img:'homun', alt:'Green water in an open cenote at Santa Bárbara, Homún, under limestone cliffs', name:'Cenotes at Homún', q:'Cenotes Santa Bárbara Homún', for:'Instead of Friday’s Uxmal and bees',
+   meta:'About 1 hour each way · open about 9 to 5 · half day',
+   why:'Santa Bárbara has three cenotes linked by bike or cart, life jackets included. A slow start and a swim keep a rest day between the big outings.',
+   catch:'Drops Uxmal and the Maní bees.'},
+  {img:'coloradas', alt:'A pink salt lagoon at Las Coloradas reflecting white clouds', name:'Río Lagartos and Las Coloradas', q:'Río Lagartos Yucatán', for:'Instead of Tuesday’s Celestún',
    meta:'About 2½ to 3 hours each way · boat about 2 hours',
    why:'The other flamingo coast, where the birds nest and the flocks can be huge. The boat trip winds through mangroves to a white-mud “Maya bath”, then on to the bubblegum-pink salt lagoons at Las Coloradas.',
    catch:'A very long day: leave by 6 am to drive home in daylight. The pink lagoons are for looking only; swimming is not allowed.'},
-  {img:'mayapan', alt:'The stepped Castillo pyramid at Mayapán on a green lawn', name:'Mayapán', q:'Mayapán Archaeological Zone', for:'Add to Thursday, before Homún',
-   meta:'About 1 hour from Mérida, close to Homún · open 8 to 5',
-   why:'The last great Maya capital, with a smaller cousin of Chichén’s El Castillo, painted murals and often almost nobody else there. It fits neatly on the way to the cenotes.',
-   catch:'Makes Thursday a full day instead of a half day.'},
-  {img:'sotuta', alt:'Rows of spiky henequen agave plants at Hacienda Sotuta de Peón', name:'Hacienda Sotuta de Peón', q:'Hacienda Sotuta de Peón', for:'Instead of Thursday’s Homún cenotes',
+  {img:'mayapan', alt:'The stepped Castillo pyramid at Mayapán on a green lawn', name:'Mayapán', q:'Mayapán Archaeological Zone', for:'Add to Friday, on the way home from Maní',
+   meta:'About 1 hour from Mérida, near the road back from Maní · open 8 to 5',
+   why:'The last great Maya capital, with a smaller cousin of Chichén’s El Castillo, painted murals and often almost nobody else there.',
+   catch:'Makes Friday even longer. Only if we both have energy left.'},
+  {img:'sotuta', alt:'Rows of spiky henequen agave plants at Hacienda Sotuta de Peón', name:'Hacienda Sotuta de Peón', q:'Hacienda Sotuta de Peón', for:'Instead of Wednesday’s cooking class',
    meta:'About 45 minutes from Mérida · guided tour about 3 hours',
    why:'A working henequen hacienda, the “green gold” that paid for the Paseo de Montejo mansions. Ride a mule-drawn cart through the agave fields, watch century-old machines turn fiber into rope, then swim in the hacienda’s cenote.',
-   catch:'Guided tour only, at set times. Book ahead.'},
-  {img:'dzibilchaltun', alt:'A stone platform with a tall stela at Dzibilchaltún, surrounded by forest', name:'Dzibilchaltún', q:'Dzibilchaltún', for:'Instead of Saturday’s museum',
-   meta:'About 30 minutes north · site open 8 to 4, museum Tue to Sun',
-   why:'The closest ruins to Mérida: the Temple of the Seven Dolls, a long white sacbé road, a cenote inside the site and a good museum of the Maya people. The beach at Progreso is 20 minutes further for a late seafood lunch.',
-   catch:'Swimming in the cenote has been restricted at times; ask at the entrance.'}
+   catch:'Guided tour only, at set times. Book ahead.'}
 ];
 const credits = [
   ['merida','Mérida, Yucatán Oct 2006 Cathedral.jpg','David Holt','CC BY-SA 2.0'],
